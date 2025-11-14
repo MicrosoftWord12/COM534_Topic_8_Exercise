@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,6 +26,7 @@ import com.microsoft12.com534_topic_8_exercise.ui.utils.DarkTheme
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 
 
 @Composable
@@ -37,7 +39,6 @@ fun App() {
     var searchStudentOpen by remember { mutableStateOf(false) }
     val studentTypes = mutableListOf("Undergraduate", "Masters")
 
-
     DarkTheme {
         Surface(color = MaterialTheme.colorScheme.background) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -45,11 +46,11 @@ fun App() {
 
                     Row {
                         Button(onClick = { createStudentOpen = !createStudentOpen }, enabled = !searchStudentOpen, modifier = Modifier.padding(all = 10.dp)) {
-                            StyledTextBox("Create Student", textColor = MaterialTheme.colorScheme.onPrimary)
+                            StyledTextBox("Create Student", textColor = MaterialTheme.colorScheme.onPrimaryFixed)
                         }
 
                         Button(onClick = { searchStudentOpen = !searchStudentOpen }, enabled = !createStudentOpen, modifier = Modifier.padding(all = 10.dp)) {
-                            StyledTextBox("Search Student", textColor = MaterialTheme.colorScheme.onPrimary)
+                            StyledTextBox("Search Student", textColor = MaterialTheme.colorScheme.onPrimaryFixed)
                         }
                     }
 
@@ -65,15 +66,11 @@ fun App() {
                     }
 
                     AnimatedVisibility(visible = searchStudentOpen) {
-                        // Search For Student Stuff Here
                         SearchByCourse(
                             onSearchByCourse = { course ->
                                 studentsList.clear()
-                                for (student in University.studentList) {
-                                    if (student.course == course) {
-                                        studentsList.add(student)
-                                    }
-                                }
+                                var course = University.findStudentsByCourse(course)
+                                studentsList.addAll(course)
                             },
 
                             onSearchByCourseClear = {

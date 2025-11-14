@@ -29,6 +29,10 @@ fun StyledDropdownMenu(studentTypes: List<String>, onSelectedStudentType: (Strin
                 DropdownMenuItem(onClick = {
                         textBoxTitle = type
                         onSelectedStudentType(type)
+                    if (type == "Select Student Type") {
+                        onSelectedStudentType("Undergraduate")
+                    }
+
                         isExpanded = false
                 }) {
                     StyledTextBox(type, textColor = MaterialTheme.colorScheme.onPrimary)

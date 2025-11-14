@@ -22,25 +22,30 @@ fun CreateStudent(studentTypes: MutableList<String>, onCreateStudent: (Student) 
     var id by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var course by remember { mutableStateOf("") }
+    var mark by remember { mutableStateOf<Int>(0) }
     var studentType by remember { mutableStateOf("") }
 
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         StyledTextField("Enter ID", id, onValueChange = { id = it })
         StyledTextField("Enter Name", name, onValueChange = { name = it })
         StyledTextField("Enter Course", course, onValueChange = { course = it })
+        StyledTextField("Enter Mark", course, onValueChange = { mark = it.toInt() })
 
         StyledDropdownMenu(studentTypes, onSelectedStudentType = {
             studentType = it
         })
 
-        val newStudent = if(studentType == "Undergraduate") {
-            Undergraduate(id, name, course)
-        } else {
-            Masters(id, name, course)
-        }
 
 
-        Button(onClick = { onCreateStudent(newStudent) }) {
+        Button(onClick = {
+            val newStudent = if(studentType == "Undergraduate") {
+                Undergraduate(id, name, course)
+            } else {
+                Masters(id, name, course)
+            }
+            newStudent.mark = mark
+
+            onCreateStudent(newStudent) }) {
             StyledTextBox("Create Student")
         }
     }
